@@ -1,0 +1,5 @@
+node_modules
+server.log
+test
+.providers-cb-backup
+.vercel

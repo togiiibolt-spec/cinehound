@@ -1,0 +1,6 @@
+node_modules/
+.vercel/
+.providers-cb-backup/
+.firebase/
+firebase-debug.log
+*.log

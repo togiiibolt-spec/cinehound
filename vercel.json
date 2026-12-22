@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "functions": {
+    "server.js": {
+      "maxDuration": 60,
+      "includeFiles": "{providers/**,worker.js,providers-manifest.json,ui/**}"
+    }
+  }
+}
