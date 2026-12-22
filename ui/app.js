@@ -368,7 +368,7 @@ async function hunt() {
 
   // Each provider is its own request; cap how many fly at once so a 66-provider
   // hunt doesn't stampede the edge function (or the browser's connection pool).
-  const HUNT_CONCURRENCY = 10;
+  const HUNT_CONCURRENCY = 5;
   let cursor = 0;
   async function hunter() {
     while (cursor < picked.length) {

@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: cinehound
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: PROVIDER_CONCURRENCY
+        value: "4"
+      - key: PROVIDER_TIMEOUT_MS
+        value: "28000"

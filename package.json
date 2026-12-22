@@ -1,9 +1,8 @@
-{
+﻿{
   "name": "cinehound",
   "version": "1.0.0",
   "private": true,
-  "main": "firebase-entry.js",
-  "description": "Cinehound — search any title and pull streams from every provider in the fleet at once.",
+  "description": "Cinehound â€” search any title and pull streams from every provider in the fleet at once.",
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js",
@@ -16,7 +15,6 @@
     "axios": "^1.7.7",
     "cheerio": "^1.1.2",
     "cheerio-without-node-native": "^0.20.2",
-    "crypto-js": "^4.2.0",
-    "firebase-functions": "^7.4.1"
+    "crypto-js": "^4.2.0"
   }
 }
