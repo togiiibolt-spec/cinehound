@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080b11" />
+    <title>Cinehound — one search, every provider</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="#/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="30" height="30">
+            <circle cx="16" cy="16" r="15" fill="url(#cg)" />
+            <path d="M12.5 10.2v11.6L22 16z" fill="#0b0e15" />
+            <defs>
+              <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ff9a5c" />
+                <stop offset="1" stop-color="#ff5d2e" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-txt">CINE<b>HOUND</b></span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#/" data-nav="home">Discover</a>
+        <a href="#/providers" data-nav="providers">Providers</a>
+      </nav>
+      <form class="search" id="searchForm" role="search" autocomplete="off">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-4-4" />
+        </svg>
+        <input id="q" type="search" placeholder="Search movies & series…" aria-label="Search movies and series" />
+        <kbd>↵</kbd>
+      </form>
+    </header>
+
+    <main id="app" class="app"></main>
+
+    <footer class="foot">
+      <span>Cinehound</span>
+      <span>Aggregates <b id="footCount">—</b> public providers · metadata by TMDB</span>
+    </footer>
+
+    <div class="modal" id="playerModal" hidden>
+      <div class="modal-box" role="dialog" aria-modal="true" aria-label="Player">
+        <div class="modal-head">
+          <div class="modal-title">
+            <b id="plTitle">Now playing</b>
+            <small id="plMeta"></small>
+          </div>
+          <button class="x" id="plClose" aria-label="Close player">✕</button>
+        </div>
+        <div class="modal-stage">
+          <video id="plVideo" controls playsinline hidden></video>
+          <iframe id="plFrame" hidden allowfullscreen allow="autoplay; fullscreen; encrypted-media"></iframe>
+          <div class="stage-msg" id="plMsg" hidden></div>
+        </div>
+        <div class="modal-foot">
+          <a id="plOpen" target="_blank" rel="noreferrer">Open original ↗</a>
+          <button id="plCopy" type="button">Copy stream URL</button>
+          <span id="plNote" class="note"></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js" defer></script>
+    <script src="./config.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
