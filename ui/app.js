@@ -13,8 +13,10 @@ const fmtRuntime = (m) => {
 };
 const fmtDate = (s) => (s ? new Date(s + "T00:00:00").toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "");
 
+const API_BASE = String(window.CINEHOUND_API_BASE || "").replace(/\/+$/, "");
+
 async function api(path) {
-  const r = await fetch(path);
+  const r = await fetch(`${API_BASE}${path}`);
   let data = null;
   try { data = await r.json(); } catch {}
   if (!r.ok) throw new Error((data && data.error) || `Request failed (${r.status})`);
@@ -473,7 +475,7 @@ function headersParam(headers) {
 }
 function proxyUrl(rawUrl, headers) {
   const hasHeaders = headers && Object.keys(headers).length;
-  return `/api/proxy?u=${encodeURIComponent(rawUrl)}${hasHeaders ? `&h=${headersParam(headers)}` : ""}`;
+  return `${API_BASE}/api/proxy?u=${encodeURIComponent(rawUrl)}${hasHeaders ? `&h=${headersParam(headers)}` : ""}`;
 }
 
 async function copyText(text, btn) {
