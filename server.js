@@ -101,6 +101,7 @@ const PROVIDER_MAP = new Map(PROVIDERS.map((p) => [p.id, p]));
 /* ── run one provider in its own thread ─────────────────────── */
 const MAX_TIMEOUT = Number(process.env.PROVIDER_TIMEOUT_MS || 28000);
 const CONCURRENCY = Number(process.env.PROVIDER_CONCURRENCY || 8);
+const WORKER_HEAP_MB = Number(process.env.WORKER_HEAP_MB || 384);
 
 function runProviderInline(prov, args, timeout = MAX_TIMEOUT) {
   return new Promise((resolve) => {
@@ -153,7 +154,7 @@ function runProvider(prov, args, timeout = MAX_TIMEOUT) {
         workerData: { file: path.join(PROVIDERS_DIR, prov.file), args },
         stdout: true,
         stderr: true,
-        resourceLimits: { maxOldGenerationSizeMb: 384 },
+        resourceLimits: { maxOldGenerationSizeMb: WORKER_HEAP_MB },
       });
       // Swallow provider console noise so it doesn't flood the server log.
       worker.stdout.resume();

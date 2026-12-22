@@ -1,0 +1,10 @@
+node_modules
+.git
+.vercel
+.providers-cb-backup
+.firebase
+test
+*.log
+render.yaml
+Dockerfile
+.dockerignore
