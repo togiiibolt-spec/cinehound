@@ -1,9 +1,12 @@
 ﻿# Cinehound
 
-Search any movie or series once, then pull streams from **29 providers** in parallel — each in its own sandboxed worker thread, with a built-in media proxy so direct MP4/MKV and HLS (`.m3u8`) links actually play in the browser.
+Search any movie or series once, then pull streams from **66 providers** in parallel - each in its own sandboxed worker thread, with a built-in media proxy so direct MP4/MKV and HLS (`.m3u8`) links actually play in the browser.
 
 > Separate project from Bandit. Lives in `C:\Users\hasna\Desktop\cinehound`.
-> **Live:** https://cinehound.vercel.app (Vercel project `cinehound`, root `server.js` zero-config handler, providers run inline in the function when `VERCEL=1`).
+> **GitHub:** https://github.com/togiiibolt-spec/cinehound
+> **Pages UI:** https://togiiibolt-spec.github.io/cinehound/
+
+GitHub Pages hosts the static `ui/` only (no Node runtime). To connect the Pages UI to a live API server, set `window.CINEHOUND_API_BASE` in `ui/config.js` (for example `https://your-cinehound-host.example`) and publish that value in the `gh-pages` branch's `config.js`. Leave it blank when serving `server.js` at the same origin.
 
 ## Quick start
 
