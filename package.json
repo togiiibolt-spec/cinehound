@@ -1,8 +1,8 @@
-﻿{
+{
   "name": "cinehound",
   "version": "1.0.0",
   "private": true,
-  "description": "Cinehound â€” search any title and pull streams from every provider in the fleet at once.",
+  "description": "Cinehound - search any title and pull streams from every provider in the fleet at once.",
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js",
