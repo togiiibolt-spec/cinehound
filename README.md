@@ -4,9 +4,10 @@ Search any movie or series once, then pull streams from **66 providers** in para
 
 > Separate project from Bandit. Lives in `C:\Users\hasna\Desktop\cinehound`.
 > **GitHub:** https://github.com/togiiibolt-spec/cinehound
+> **Live API + UI (Vercel):** https://cinehound-puce.vercel.app
 > **Pages UI:** https://togiiibolt-spec.github.io/cinehound/
 
-GitHub Pages hosts the static `ui/` only (no Node runtime). To connect the Pages UI to a live API server, set `window.CINEHOUND_API_BASE` in `ui/config.js` (for example `https://your-cinehound-host.example`) and publish that value in the `gh-pages` branch's `config.js`. Leave it blank when serving `server.js` at the same origin.
+GitHub Pages hosts the static `ui/` only (no Node runtime). To connect the Pages UI to a live API server, set `window.CINEHOUND_API_BASE` in `ui/config.js` (for example `https://your-cinehound-host.example`) and publish that value in the `gh-pages` branch's `config.js`. Leave it blank when serving `server.js` at the same origin. The deployed Pages config points at `https://cinehound-puce.vercel.app`.
 
 ## Quick start
 
